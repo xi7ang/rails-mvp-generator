@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rails MVP Generator - 快速构建Rails应用</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans SC', sans-serif; }
+        .ruby-gradient {
+            background: linear-gradient(135deg, #cc0000 0%, #9b111e 50%, #7b1118 100%);
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .code-font {
+            font-family: 'Fira Code', monospace;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .copy-btn:active { transform: scale(0.95); }
+    </style>
+</head>
+<body class="min-h-screen text-white" style="background: linear-gradient(135deg, #1a1a2e 0%, #2d1f1f 50%, #1a1a2e 100%);">
+    <!-- Header -->
+    <header class="ruby-gradient py-6 px-4">
+        <div class="max-w-4xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-2xl">
+                    💎
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold">Rails MVP Generator</h1>
+                    <p class="text-xs text-red-200">人人可用的法律工具</p>
+                </div>
+            </div>
+            <a href="https://rubyonrails.org" target="_blank" class="text-sm text-red-200 hover:text-white transition-colors">
+                rails.rubyonrails.org →
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 py-8">
+        <!-- Hero Section -->
+        <section class="text-center mb-10">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                快速构建 <span class="text-red-400">Rails</span> 应用
+            </h2>
+            <p class="text-gray-400 max-w-xl mx-auto">
+                选择你的应用类型，一键生成 Rails 项目结构和核心代码。2026 回归 Rails！
+            </p>
+        </section>
+
+        <!-- App Type Selection -->
+        <section class="glass rounded-2xl p-6 mb-6 fade-in">
+            <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                <span class="text-red-400">📦</span> 选择应用类型
+            </h3>
+            <div class="grid md:grid-cols-3 gap-3 mb-4">
+                <button onclick="selectAppType('blog')" class="app-type-btn p-4 rounded-xl border border-red-500/30 bg-red-500/10 hover:bg-red-500/20 transition-all text-left" data-type="blog">
+                    <div class="text-2xl mb-2">📝</div>
+                    <div class="font-medium">博客系统</div>
+                    <div class="text-xs text-gray-400">文章、分类、评论</div>
+                </button>
+                <button onclick="selectAppType('todo')" class="app-type-btn p-4 rounded-xl border border-gray-700 bg-gray-800/30 hover:bg-red-500/20 transition-all text-left" data-type="todo">
+                    <div class="text-2xl mb-2">✅</div>
+                    <div class="font-medium">待办应用</div>
+                    <div class="text-xs text-gray-400">任务管理、标签</div>
+                </button>
+                <button onclick="selectAppType('saas')" class="app-type-btn p-4 rounded-xl border border-gray-700 bg-gray-800/30 hover:bg-red-500/20 transition-all text-left" data-type="saas">
+                    <div class="text-2xl mb-2">🚀</div>
+                    <div class="font-medium">SaaS  Starter</div>
+                    <div class="text-xs text-gray-400">用户、订阅、仪表盘</div>
+                </button>
+            </div>
+            <div class="mb-4">
+                <label class="block text-sm text-gray-400 mb-2">项目名称</label>
+                <input 
+                    type="text" 
+                    id="projectName"
+                    class="w-full bg-gray-800/50 border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-red-400 transition-colors"
+                    placeholder="my_awesome_app"
+                    value="my_rails_app"
+                >
+            </div>
+            <div class="mb-4">
+                <label class="block text-sm text-gray-400 mb-2">额外功能</label>
+                <div class="flex flex-wrap gap-2">
+                    <label class="flex items-center gap-2 px-3 py-2 rounded-lg bg-gray-800/30 border border-gray-700 cursor-pointer hover:border-red-400/50 transition-colors">
+                        <input type="checkbox" id="featureApi" class="accent-red-500">
+                        <span class="text-sm">REST API</span>
+                    </label>
+                    <label class="flex items-center gap-2 px-3 py-2 rounded-lg bg-gray-800/30 border border-gray-700 cursor-pointer hover:border-red-400/50 transition-colors">
+                        <input type="checkbox" id="featureDevise" class="accent-red-500" checked>
+                        <span class="text-sm">用户认证 (Devise)</span>
+                    </label>
+                    <label class="flex items-center gap-2 px-3 py-2 rounded-lg bg-gray-800/30 border border-gray-700 cursor-pointer hover:border-red-400/50 transition-colors">
+                        <input type="checkbox" id="featurePundit" class="accent-red-500">
+                        <span class="text-sm">权限管理 (Pundit)</span>
+                    </label>
+                    <label class="flex items-center gap-2 px-3 py-2 rounded-lg bg-gray-800/30 border border-gray-700 cursor-pointer hover:border-red-400/50 transition-colors">
+                        <input type="checkbox" id="featureStimulus" class="accent-red-500">
+                        <span class="text-sm">前端交互 (Stimulus)</span>
+                    </label>
+                </div>
+            </div>
+            <button 
+                onclick="generateProject()"
+                class="w-full ruby-gradient hover:opacity-90 text-white font-semibold py-3 px-6 rounded-xl transition-all transform hover:scale-[1.02] active:scale-[0.98]"
+            >
+                🚀 生成项目代码
+            </button>
+        </section>
+
+        <!-- Results Section -->
+        <section id="resultsSection" class="hidden fade-in">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-semibold flex items-center gap-2">
+                    <span class="text-red-400">📄</span> 生成结果
+                </h3>
+                <button onclick="copyAll()" class="copy-btn px-4 py-2 rounded-lg bg-red-500/20 text-red-400 hover:bg-red-500/30 transition-colors text-sm">
+                    📋 复制全部
+                </button>
+            </div>
+            
+            <!-- Terminal -->
+            <div class="glass rounded-xl overflow-hidden mb-4">
+                <div class="bg-gray-900 px-4 py-2 flex items-center gap-2">
+                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                    <span class="ml-2 text-sm text-gray-400">terminal</span>
+                </div>
+                <div id="terminalOutput" class="p-4 text-sm code-font overflow-x-auto whitespace-pre text-green-400 max-h-96 overflow-y-auto">
+                </div>
+            </div>
+
+            <!-- File Tree -->
+            <div class="glass rounded-xl p-4">
+                <h4 class="font-medium mb-3 flex items-center gap-2">
+                    <span class="text-red-400">📁</span> 项目结构
+                </h4>
+                <div id="fileTree" class="text-sm code-font text-gray-300">
+                </div>
+            </div>
+        </section>
+
+        <!-- Rails Commands Reference -->
+        <section class="mt-8 glass rounded-2xl p-6">
+            <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                <span class="text-red-400">⚡</span> 常用 Rails 命令
+            </h3>
+            <div class="grid md:grid-cols-2 gap-4 text-sm">
+                <div class="bg-gray-800/30 rounded-xl p-4">
+                    <h4 class="text-red-400 font-medium mb-2">开发命令</h4>
+                    <div class="space-y-2 text-gray-300 code-font">
+                        <div><span class="text-yellow-400">rails new</span> app_name</div>
+                        <div><span class="text-yellow-400">rails server</span> 或 <span class="text-yellow-400">rails s</span></div>
+                        <div><span class="text-yellow-400">rails console</span> 或 <span class="text-yellow-400">rails c</span></div>
+                        <div><span class="text-yellow-400">rails generate</span> scaffold ModelName</div>
+                    </div>
+                </div>
+                <div class="bg-gray-800/30 rounded-xl p-4">
+                    <h4 class="text-red-400 font-medium mb-2">数据库命令</h4>
+                    <div class="space-y-2 text-gray-300 code-font">
+                        <div><span class="text-yellow-400">rails db:migrate</span></div>
+                        <div><span class="text-yellow-400">rails db:create</span></div>
+                        <div><span class="text-yellow-400">rails db:seed</span></div>
+                        <div><span class="text-yellow-400">rails db:rollback</span></div>
+                    </div>
+                </div>
+                <div class="bg-gray-800/30 rounded-xl p-4">
+                    <h4 class="text-red-400 font-medium mb-2">测试命令</h4>
+                    <div class="space-y-2 text-gray-300 code-font">
+                        <div><span class="text-yellow-400">rails test</span></div>
+                        <div><span class="text-yellow-400">rails test:system</span></div>
+                        <div><span class="text-yellow-400">rspec</span> (需安装 rspec-rails)</div>
+                    </div>
+                </div>
+                <div class="bg-gray-800/30 rounded-xl p-4">
+                    <h4 class="text-red-400 font-medium mb-2">资源命令</h4>
+                    <div class="space-y-2 text-gray-300 code-font">
+                        <div><span class="text-yellow-400">rails g</span> controller</div>
+                        <div><span class="text-yellow-400">rails g</span> model</div>
+                        <div><span class="text-yellow-400">rails g</span> migration</div>
+                        <div><span class="text-yellow-400">rails g</span> resource</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-8 text-gray-500 text-sm">
+        <p>© 2026 Rails MVP Generator · 人人可用的法律工具</p>
+    </footer>
+
+    <script>
+        // Tool ID for metrics
+        const toolId = "rails-mvp-generator";
+
+        // PV埋点
+        fetch(`/api/metrics/pv?tool=${toolId}`).catch(() => {});
+
+        // State
+        let selectedType = null;
+        let generatedCode = '';
+
+        // App types configuration
+        const appTypes = {
+            blog: {
+                name: '博客系统',
+                models: ['Post', 'Comment', 'Category'],
+                features: ['文章CRUD', '评论功能', '分类标签', '富文本编辑']
+            },
+            todo: {
+                name: '待办应用',
+                models: ['Task', 'Tag'],
+                features: ['任务CRUD', '标签分类', '完成状态', '优先级']
+            },
+            saas: {
+                name: 'SaaS Starter',
+                models: ['User', 'Subscription', 'Plan'],
+                features: ['用户认证', '订阅管理', '多层级权限', '仪表盘']
+            }
+        };
+
+        // Select app type
+        function selectAppType(type) {
+            selectedType = type;
+            document.querySelectorAll('.app-type-btn').forEach(btn => {
+                if (btn.dataset.type === type) {
+                    btn.className = 'app-type-btn p-4 rounded-xl border border-red-500 bg-red-500/20 hover:bg-red-500/30 transition-all text-left';
+                } else {
+                    btn.className = 'app-type-btn p-4 rounded-xl border border-gray-700 bg-gray-800/30 hover:bg-red-500/20 transition-all text-left';
+                }
+            });
+        }
+
+        // Generate project
+        function generateProject() {
+            const projectName = document.getElementById('projectName').value.trim() || 'my_rails_app';
+            const hasApi = document.getElementById('featureApi').checked;
+            const hasDevise = document.getElementById('featureDevise').checked;
+            const hasPundit = document.getElementById('featurePundit').checked;
+            const hasStimulus = document.getElementById('featureStimulus').checked;
+
+            const appType = selectedType || 'blog';
+            const typeConfig = appTypes[appType];
+
+            // Generate terminal output
+            let output = `$ rails new ${projectName}\n`;
+            output += `      create  \n`;
+            output += `      create  README.md\n`;
+            output += `      create  Rakefile\n`;
+            output += `      create  .ruby-version\n`;
+            output += `      create  Gemfile\n`;
+            output += `   identical  Gemfile.lock\n`;
+            output += `      create  app\n`;
+            output += `      create  app/controllers/application_controller.rb\n`;
+            output += `      create  app/models/application_record.rb\n`;
+            output += `      create  config/environment.rb\n`;
+            output += `      create  config/routes.rb\n`;
+            output += `      create  config/environments/development.rb\n`;
+            output += `      create  config/environments/production.rb\n`;
+            output += `      create  config/environments/test.rb\n`;
+            output += `... (more files)\n\n`;
+
+            output += `$ cd ${projectName}\n\n`;
+
+            // Add gems
+            if (hasDevise) {
+                output += `# 添加用户认证\n`;
+                output += `$ gem 'devise'\n`;
+                output += `$ bundle install\n`;
+                output += `$ rails generate devise:install\n`;
+                output += `$ rails generate devise User\n`;
+                output += `$ rails db:migrate\n\n`;
+            }
+
+            if (hasPundit) {
+                output += `# 添加权限管理\n`;
+                output += `$ gem 'pundit'\n`;
+                output += `$ bundle install\n`;
+                output += `$ rails generate pundit:install\n\n`;
+            }
+
+            if (hasStimulus) {
+                output += `# 添加 Stimulus\n`;
+                output += `$ gem 'stimulus-rails'\n`;
+                output += `$ bin/rails stimulus:install\n\n`;
+            }
+
+            // Generate models
+            output += `# 创建 ${typeConfig.name}\n`;
+            typeConfig.models.forEach(model => {
+                output += `$ rails generate scaffold ${model} name:string\n`;
+            });
+            output += `$ rails db:migrate\n\n`;
+
+            // Update routes
+            output += `# config/routes.rb\n`;
+            output += `Rails.application.routes.draw do\n`;
+            if (hasDevise) {
+                output += `  devise_for :users\n`;
+            }
+            output += `  resources :${typeConfig.models[0].toLowerCase()}s\n`;
+            output += `  root "${typeConfig.models[0].toLowerCase()}s#index"\n`;
+            output += `end\n`;
+
+            // Generate file tree
+            let fileTree = `${projectName}/\n`;
+            fileTree += `├── app/\n`;
+            fileTree += `│   ├── controllers/\n`;
+            fileTree += `│   │   └── application_controller.rb\n`;
+            fileTree += `│   ├── models/\n`;
+            fileTree += `│   │   └── application_record.rb\n`;
+            fileTree += `│   └── views/\n`;
+            fileTree += `│       └── layouts/\n`;
+            fileTree += `├── config/\n`;
+            fileTree += `│   ├── routes.rb\n`;
+            fileTree += `│   └── environments/\n`;
+            fileTree += `├── db/\n`;
+            fileTree += `│   └── migrations/\n`;
+            fileTree += `├── Gemfile\n`;
+            fileTree += `└── README.md\n`;
+
+            // Display results
+            document.getElementById('resultsSection').classList.remove('hidden');
+            document.getElementById('terminalOutput').textContent = output;
+            document.getElementById('fileTree').textContent = fileTree;
+            
+            generatedCode = output;
+
+            // Scroll to results
+            document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Copy all
+        function copyAll() {
+            navigator.clipboard.writeText(generatedCode).then(() => {
+                alert('已复制到剪贴板！');
+            });
+        }
+
+        // Initial render
+        selectAppType('blog');
+
+        // 停留时间埋点
+        const start = Date.now();
+        window.addEventListener('beforeunload', () => {
+            navigator.sendBeacon(`/api/metrics/time?tool=${toolId}&ms=${Date.now() - start}`);
+        });
+    </script>
+</body>
+</html>
